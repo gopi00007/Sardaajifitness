@@ -3,82 +3,153 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- Correct brand spelling with double 'a' and lowercase 'ji' -->
-  <title>Sardaarji Fitness — Quick Intake</title>
+  <title>Maison Sardaarji — Luxury Suit & Jewellery Inventory</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
-  <meta name="theme-color" content="#2563eb" />
 </head>
 <body>
-  <noscript>Please enable JavaScript to use this intake form.</noscript>
-
-  <div class="app">
-    <header class="header">
-      <!-- Logo and brand name side by side -->
-      <h1>
-        <img src="logo.png" alt="Sardaarji Fitness logo" class="logo" />
-        Sardaarji Fitness
-      </h1>
-      <div class="progress-wrap" aria-label="progress"><div id="progressBar" class="progress"></div></div>
-      <p class="subtitle"><span id="progressText">0%</span> done • ~2–3 min • Your data stays on this device</p>
-    </header>
-
-    <main id="formRoot" class="card"></main>
-
-    <footer class="footer">
-      <button id="btnBack" class="btn btn-secondary" disabled>Back</button>
-      <button id="btnNext" class="btn btn-primary">Next</button>
-      <button id="btnSave" class="btn btn-ghost">Save</button>
-    </footer>
-  </div>
-
-  <!-- Step Template -->
-  <template id="tplStep">
-    <section class="step">
-      <h2 class="step-title"></h2>
-      <p class="step-desc"></p>
-      <div class="fields"></div>
-      <p class="small why" hidden></p>
-    </section>
-  </template>
-
-  <!-- Field Template -->
-  <template id="tplField">
-    <div class="field">
-      <div class="label-row">
-        <label class="label"></label>
-        <span class="why-tag" hidden></span>
+  <header class="top-bar">
+    <div class="brand">
+      <img src="logo.png" alt="Maison Sardaarji logo" class="brand__mark" />
+      <div>
+        <h1>Maison Sardaarji</h1>
+        <p>Bespoke Suits &amp; Heritage Jewellery</p>
       </div>
-      <div class="control"></div>
-      <p class="hint"></p>
-      <p class="error" hidden></p>
-      <button class="skip btn btn-ghost small-btn" type="button" hidden>Skip for now</button>
     </div>
-  </template>
+    <nav class="nav">
+      <a href="#inventory">Inventory</a>
+      <a href="#collections">Collections</a>
+      <a href="#insights">Insights</a>
+    </nav>
+  </header>
 
-  <!-- Review Template -->
-  <template id="tplReview">
-    <section class="step">
-      <h2 class="step-title">You’re all set ✅</h2>
-      <p class="step-desc">Thanks! Here’s what happens next.</p>
-      <ul class="next-steps">
-        <li>We’ll use your answers to craft your starter meal plan (veg-friendly options included).</li>
-        <li>You’ll get your plan via WhatsApp or email (your choice).</li>
-        <li>We’ll adjust weekly based on progress and feedback.</li>
-      </ul>
-      <div id="reviewContainer" class="review"></div>
-      <div class="export-actions">
-        <button id="btnCopy" class="btn btn-secondary">Copy JSON</button>
-        <button id="btnDownload" class="btn btn-primary">Download JSON</button>
-        <a id="btnWhatsApp" class="btn btn-secondary" target="_blank" rel="noopener">Share via WhatsApp</a>
-        <button id="btnReset" class="btn btn-ghost">Start Over</button>
+  <main>
+    <section class="hero">
+      <div class="hero__copy">
+        <span class="pill">Inventory Dashboard</span>
+        <h2>Track couture suits &amp; handcrafted jewels in real time.</h2>
+        <p>Designed for stylists and showroom consultants to browse availability, monitor low stock alerts, and prepare clients for their next fitting.</p>
+        <div class="hero__actions">
+          <button class="btn btn-primary" id="btnAddSample">Add New Sample</button>
+          <button class="btn btn-secondary" id="btnExport">Export Snapshot</button>
+        </div>
       </div>
-      <p class="small">Tip: You can also send this to us by WhatsApp now and we’ll confirm receipt.</p>
+      <div class="hero__stats" id="heroStats"></div>
     </section>
+
+    <section id="controls" class="controls card">
+      <div class="control-group">
+        <label for="search">Search inventory</label>
+        <div class="search-box">
+          <input type="search" id="search" placeholder="Search by name, SKU, or collection" />
+          <span class="material-symbol">search</span>
+        </div>
+      </div>
+      <div class="control-group">
+        <label for="categoryFilter">Filter category</label>
+        <select id="categoryFilter">
+          <option value="all">All items</option>
+          <option value="suit">Suits</option>
+          <option value="jewellery">Jewellery</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="collectionFilter">Collection</label>
+        <select id="collectionFilter"></select>
+      </div>
+      <div class="control-group">
+        <label for="sortBy">Sort by</label>
+        <select id="sortBy">
+          <option value="newest">Newest arrivals</option>
+          <option value="quantity">Stock (low to high)</option>
+          <option value="value">Value (high to low)</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="inventory" class="inventory-grid"></section>
+
+    <section id="collections" class="collections card">
+      <header>
+        <h3>Signature collections</h3>
+        <p>Curated drops combining regal tailoring with timeless heirlooms.</p>
+      </header>
+      <div class="collection-grid" id="collectionGrid"></div>
+    </section>
+
+    <section id="insights" class="insights">
+      <article class="card">
+        <h3>Low stock alerts</h3>
+        <ul id="lowStockList" class="flag-list"></ul>
+      </article>
+      <article class="card">
+        <h3>Upcoming appointments</h3>
+        <ul class="flag-list">
+          <li>
+            <strong>Saturday — Bridal Styling</strong>
+            <span>Reserve Royal Anarkali Set (SKU JWL-221) &amp; Champagne Maestro Tux (SKU ST-109)</span>
+          </li>
+          <li>
+            <strong>Monday — Groomsmen Fitting</strong>
+            <span>7x Midnight Sherwani in sizes 38–44. Ensure enough cufflinks.</span>
+          </li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Care notes</h3>
+        <p>All emerald pieces require inspection after each trial. Suits with silk blends must be steamed only; no heat pressing.</p>
+      </article>
+    </section>
+  </main>
+
+  <template id="inventoryCardTemplate">
+    <article class="inventory-card" data-type="">
+      <div class="inventory-card__image" role="presentation"></div>
+      <div class="inventory-card__body">
+        <div class="chip">SKU</div>
+        <h4 class="inventory-card__title"></h4>
+        <p class="inventory-card__meta"></p>
+        <dl class="inventory-card__stats"></dl>
+      </div>
+      <button class="inventory-card__action btn btn-ghost">View details</button>
+    </article>
   </template>
 
-  <!-- IMPORTANT: load as a module so camera + Supabase imports work -->
+  <template id="collectionTemplate">
+    <article class="collection-card">
+      <h4></h4>
+      <p class="collection-card__desc"></p>
+      <div class="collection-card__items"></div>
+    </article>
+  </template>
+
+  <dialog id="detailDialog">
+    <form method="dialog" class="detail">
+      <header>
+        <h3 id="detailTitle"></h3>
+        <button type="submit" class="btn btn-ghost">Close</button>
+      </header>
+      <p id="detailDescription"></p>
+      <div class="detail__grid">
+        <section>
+          <h4>Specifications</h4>
+          <dl id="detailSpecs"></dl>
+        </section>
+        <section>
+          <h4>Care</h4>
+          <p id="detailCare"></p>
+          <h4>Notes</h4>
+          <ul id="detailNotes"></ul>
+        </section>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="footer">
+    <small>&copy; <span id="year"></span> Maison Sardaarji Atelier. Private showroom inventory.</small>
+  </footer>
+
   <script type="module" src="script.js"></script>
 </body>
 </html>
