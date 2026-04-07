@@ -3,37 +3,235 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- Correct brand spelling with double 'a' and lowercase 'ji' -->
-  <title>Sardaarji Fitness — Quick Intake</title>
+  <title>Sardaaji Fitness — Transform Your Body & Mind</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
-  <meta name="theme-color" content="#2563eb" />
+  <meta name="description" content="Personalised fitness coaching, meal planning, and transformation programs by Sardaaji Fitness." />
+  <meta name="theme-color" content="#f97316" />
 </head>
 <body>
-  <noscript>Please enable JavaScript to use this intake form.</noscript>
 
-  <div class="app">
-    <header class="header">
-      <!-- Logo and brand name side by side -->
-      <h1>
-        <img src="logo.png" alt="Sardaarji Fitness logo" class="logo" />
-        Sardaarji Fitness
-      </h1>
-      <div class="progress-wrap" aria-label="progress"><div id="progressBar" class="progress"></div></div>
-      <p class="subtitle"><span id="progressText">0%</span> done • ~2–3 min • Your data stays on this device</p>
-    </header>
+  <!-- NAV -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-inner">
+      <a href="#home" class="nav-brand">
+        <img src="logo.png" alt="Sardaaji Fitness" class="nav-logo" />
+        <span>Sardaaji Fitness</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#intake" class="nav-cta">Get Started</a></li>
+      </ul>
+      <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
 
-    <main id="formRoot" class="card"></main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="container hero-content">
+      <div class="hero-badge">Personalised Coaching</div>
+      <h1 class="hero-title">Transform Your Body.<br><span class="accent">Elevate Your Life.</span></h1>
+      <p class="hero-sub">Custom fitness plans, expert nutrition guidance, and accountability coaching tailored to your unique goals — not a generic template.</p>
+      <div class="hero-actions">
+        <a href="#intake" class="btn btn-primary btn-lg">Start Your Journey</a>
+        <a href="#how" class="btn btn-outline btn-lg">See How It Works</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>500+</strong><span>Lives Transformed</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>98%</strong><span>Client Satisfaction</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>5+</strong><span>Years Experience</span></div>
+      </div>
+    </div>
+  </section>
 
-    <footer class="footer">
-      <button id="btnBack" class="btn btn-secondary" disabled>Back</button>
-      <button id="btnNext" class="btn btn-primary">Next</button>
-      <button id="btnSave" class="btn btn-ghost">Save</button>
-    </footer>
-  </div>
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">What We Offer</div>
+        <h2 class="section-title">Everything You Need to Succeed</h2>
+        <p class="section-sub">From fat loss to muscle gain, we've got a program for every goal.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">💪</div>
+          <h3>Personalised Workouts</h3>
+          <p>Structured, progressive workout plans built around your schedule, equipment, and fitness level.</p>
+          <ul class="service-features">
+            <li>Home or gym workouts</li>
+            <li>Weekly plan adjustments</li>
+            <li>Video demonstrations</li>
+          </ul>
+        </div>
+        <div class="service-card featured">
+          <div class="service-badge">Most Popular</div>
+          <div class="service-icon">🥗</div>
+          <h3>Custom Meal Plans</h3>
+          <p>Veg-friendly, budget-conscious meal plans that actually taste good and hit your macros.</p>
+          <ul class="service-features">
+            <li>Macro-optimised recipes</li>
+            <li>Veg &amp; non-veg options</li>
+            <li>Grocery lists included</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📱</div>
+          <h3>WhatsApp Coaching</h3>
+          <p>Daily check-ins, form reviews, and motivation delivered straight to your WhatsApp.</p>
+          <ul class="service-features">
+            <li>Daily accountability</li>
+            <li>Quick form checks</li>
+            <li>24h response time</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📊</div>
+          <h3>Progress Tracking</h3>
+          <p>Weekly measurements, photo comparisons, and data-driven plan tweaks to keep you on track.</p>
+          <ul class="service-features">
+            <li>Weekly check-ins</li>
+            <li>Photo progress tracking</li>
+            <li>Body metric analysis</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <!-- Step Template -->
+  <!-- HOW IT WORKS -->
+  <section class="section section-dark" id="how">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">The Process</div>
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-sub">Simple, transparent, and designed around you.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Fill the Intake Form</h3>
+          <p>Tell us about your goals, lifestyle, diet preferences, and current fitness level in ~3 minutes.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Get Your Custom Plan</h3>
+          <p>We craft your personalised workout and meal plan within 24 hours and send it via WhatsApp.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Train &amp; Eat Right</h3>
+          <p>Follow your plan with our daily guidance and support. Ask questions anytime on WhatsApp.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <h3>Track &amp; Adjust</h3>
+          <p>Weekly reviews ensure your plan evolves with your progress. No plateaus, just results.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS / TESTIMONIALS -->
+  <section class="section" id="results">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Real Results</div>
+        <h2 class="section-title">What Our Clients Say</h2>
+        <p class="section-sub">Real people, real transformations, real results.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Lost 12 kg in 3 months while eating food I actually enjoy. The veg meal plans are incredible!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">RK</div>
+            <div>
+              <strong>Rajesh K.</strong>
+              <span>Lost 12 kg</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card featured">
+          <div class="stars">★★★★★</div>
+          <p>"The WhatsApp coaching keeps me accountable like nothing else. My coach responds within hours and the personalised plan works around my busy schedule."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">PS</div>
+            <div>
+              <strong>Priya S.</strong>
+              <span>Gained 6 kg muscle</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Started as a complete beginner and now I'm the fittest I've ever been. Best investment of my life."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">AM</div>
+            <div>
+              <strong>Arjun M.</strong>
+              <span>Complete transformation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTAKE FORM -->
+  <section class="section section-dark" id="intake">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Get Started</div>
+        <h2 class="section-title">Your Free Intake Form</h2>
+        <p class="section-sub">Takes ~3 minutes. We'll send your custom plan within 24 hours.</p>
+      </div>
+
+      <div class="form-wrapper">
+        <header class="form-header">
+          <div class="form-progress-wrap" aria-label="progress">
+            <div id="progressBar" class="form-progress"></div>
+          </div>
+          <p class="form-progress-text"><span id="progressText">0%</span> complete • Your data stays on this device</p>
+        </header>
+
+        <main id="formRoot" class="form-card"></main>
+
+        <footer class="form-footer">
+          <button id="btnBack" class="btn btn-secondary" disabled>← Back</button>
+          <button id="btnNext" class="btn btn-primary">Next →</button>
+          <button id="btnSave" class="btn btn-ghost">Save Draft</button>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="logo.png" alt="Sardaaji Fitness" class="nav-logo" />
+        <span>Sardaaji Fitness</span>
+      </div>
+      <p class="footer-tagline">Transform your body. Elevate your life.</p>
+      <p class="footer-copy">&copy; 2024 Sardaaji Fitness. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <!-- TEMPLATES -->
   <template id="tplStep">
     <section class="step">
       <h2 class="step-title"></h2>
@@ -43,7 +241,6 @@
     </section>
   </template>
 
-  <!-- Field Template -->
   <template id="tplField">
     <div class="field">
       <div class="label-row">
@@ -57,28 +254,26 @@
     </div>
   </template>
 
-  <!-- Review Template -->
   <template id="tplReview">
     <section class="step">
-      <h2 class="step-title">You’re all set ✅</h2>
-      <p class="step-desc">Thanks! Here’s what happens next.</p>
+      <h2 class="step-title">You're all set! 🎉</h2>
+      <p class="step-desc">Thanks for filling in your details. Here's what happens next.</p>
       <ul class="next-steps">
-        <li>We’ll use your answers to craft your starter meal plan (veg-friendly options included).</li>
-        <li>You’ll get your plan via WhatsApp or email (your choice).</li>
-        <li>We’ll adjust weekly based on progress and feedback.</li>
+        <li>We'll use your answers to craft your personalised workout &amp; meal plan.</li>
+        <li>You'll receive your plan via WhatsApp within 24 hours.</li>
+        <li>We'll check in weekly and adjust based on your progress.</li>
       </ul>
       <div id="reviewContainer" class="review"></div>
       <div class="export-actions">
         <button id="btnCopy" class="btn btn-secondary">Copy JSON</button>
         <button id="btnDownload" class="btn btn-primary">Download JSON</button>
-        <a id="btnWhatsApp" class="btn btn-secondary" target="_blank" rel="noopener">Share via WhatsApp</a>
+        <a id="btnWhatsApp" class="btn btn-whatsapp" target="_blank" rel="noopener">Share via WhatsApp</a>
         <button id="btnReset" class="btn btn-ghost">Start Over</button>
       </div>
-      <p class="small">Tip: You can also send this to us by WhatsApp now and we’ll confirm receipt.</p>
+      <p class="small">Tip: Share the downloaded file with us on WhatsApp and we'll confirm receipt right away.</p>
     </section>
   </template>
 
-  <!-- IMPORTANT: load as a module so camera + Supabase imports work -->
   <script type="module" src="script.js"></script>
 </body>
 </html>
